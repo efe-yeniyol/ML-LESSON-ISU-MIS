@@ -1,107 +1,155 @@
-# Wine Quality Machine Learning Project
+# MIS304 - Machine Learning Applications
 
+## Wine Quality Classification Project
 
-- `0`: düşük kalite, `quality <= 5`
-- `1`: yüksek kalite, `quality >= 6`
+This repository is prepared for students of **Istinye University MIS304 - Machine Learning Applications**. It contains a complete, step-by-step machine learning project using the **UCI Red Wine Quality** dataset.
 
-Projede 8 makine öğrenmesi modeli eğitilir ve Accuracy, Precision, Recall, F1 ve ROC-AUC metrikleriyle karşılaştırılır.
+The goal of the project is to convert wine quality scores into a binary classification problem and compare multiple machine learning models.
 
-## Klasör Yapısı
+## Project Objective
+
+The original `quality` score is converted into two classes:
+
+- `0`: Low quality wine, `quality <= 5`
+- `1`: High quality wine, `quality >= 6`
+
+The project trains and compares 8 machine learning models using the following metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC
+
+## Dataset
+
+Dataset source: **UCI Machine Learning Repository - Wine Quality Dataset**
+
+Red wine CSV file:
+
+```text
+https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv
+```
+
+The dataset contains physicochemical measurements of red wine samples, such as acidity, sugar, chlorides, density, pH, sulphates, alcohol, and quality score.
+
+## Repository Structure
 
 ```text
 .
-├── data/                         # Veri seti ilk çalıştırmada buraya kaydedilir
-├── outputs/                      # Grafikler, model dosyası ve sonuç CSV dosyası
+├── data/                         # Dataset is saved here after the first run
+├── outputs/                      # Generated plots, model file, and result table
 ├── scripts/
-│   ├── 01_data_preprocessing.py  # Veri yükleme, hedef dönüşümü, outlier kontrolü
-│   ├── 02_eda_plots.py           # Sınıf dağılımı, korelasyon ve histogram grafikleri
-│   ├── 03_train_models.py        # 8 modeli eğitir ve kaydeder
-│   └── 04_compare_models.py      # Sonuç tablosu, confusion matrix ve ROC grafikleri
-├── src/wine_quality_ml/          # Ortak yardımcı kodlar
-├── run_all.py                    # Tüm adımları sırayla çalıştırır
-└── requirements.txt              # Gerekli Python paketleri
+│   ├── 01_data_preprocessing.py  # Load data, create binary target, inspect outliers
+│   ├── 02_eda_plots.py           # Create class distribution, correlation, histogram plots
+│   ├── 03_train_models.py        # Train 8 machine learning models
+│   └── 04_compare_models.py      # Compare models and generate evaluation outputs
+├── src/wine_quality_ml/          # Shared helper modules
+├── run_all.py                    # Runs the full project pipeline
+├── requirements.txt              # Required Python packages
+└── README.md                     # Project explanation and usage guide
 ```
 
-## Kurulum
+## Models Used
 
-Terminalde proje klasörüne gel:
+This project uses models from different algorithm families:
+
+- Logistic Regression
+- Linear SVC
+- SVM with RBF Kernel
+- Decision Tree
+- Random Forest
+- Gradient Boosting
+- XGBoost
+- K-Nearest Neighbors
+
+SMOTE is applied only to the training data to avoid data leakage. Feature scaling is handled inside model pipelines where needed.
+
+## Installation
+
+First, clone the repository:
 
 ```bash
-cd /Users/efeyeniyol/Documents/Mlcodex
+git clone https://github.com/efe-yeniyol/ML-LESSON-ISU-MIS.git
+cd ML-LESSON-ISU-MIS
 ```
 
-Sanal ortam oluştur:
+Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Gerekli paketleri yükle:
+For Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-macOS üzerinde gerçek XGBoost çalıştırmak için ayrıca OpenMP runtime gerekebilir:
+## Important Note for macOS Users
+
+XGBoost may require OpenMP runtime on macOS. If XGBoost does not run, install `libomp`:
 
 ```bash
 brew install libomp
 ```
 
-`libomp` yoksa kod çalışmaya devam eder; XGBoost yerine aynı boosting ailesinden `HistGradientBoostingClassifier` fallback modeli kullanılır.
+If `libomp` is not installed, the project still runs by using a fallback boosting model: `HistGradientBoostingClassifier`.
 
-İlk çalıştırmada veri seti UCI üzerinden otomatik indirilir ve `data/winequality-red.csv` olarak kaydedilir. İnternet yoksa dosyayı şu adresten manuel indir:
+## Running the Full Project
 
-```text
-https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv
-```
-
-Sonra bu konuma koy:
-
-```text
-/Users/efeyeniyol/Documents/Mlcodex/data/winequality-red.csv
-```
-
-## Tüm Projeyi Çalıştırma
+To run all steps at once:
 
 ```bash
 python run_all.py
 ```
 
-Bu komut sırasıyla veri ön işleme, EDA grafikleri, model eğitimi ve model karşılaştırmasını çalıştırır.
+This command runs:
 
-## Dosyaları Ayrı Ayrı Çalıştırma
+1. Data preprocessing
+2. Exploratory data analysis plots
+3. Model training
+4. Model comparison
 
-Veri yükleme, hedef değişken oluşturma ve outlier kontrolü:
+## Running Each Step Separately
+
+Data preprocessing:
 
 ```bash
 python scripts/01_data_preprocessing.py
 ```
 
-EDA grafiklerini oluşturma:
+Exploratory data analysis plots:
 
 ```bash
 python scripts/02_eda_plots.py
 ```
 
-Modelleri eğitme:
+Model training:
 
 ```bash
 python scripts/03_train_models.py
 ```
 
-Modelleri karşılaştırma:
+Model comparison:
 
 ```bash
 python scripts/04_compare_models.py
 ```
 
-Not: `04_compare_models.py` çalışmadan önce `03_train_models.py` çalıştırılmış olmalıdır.
+Note: Run `scripts/03_train_models.py` before `scripts/04_compare_models.py`.
 
-## Üretilen Çıktılar
+## Outputs
 
-Çıktılar `outputs/` klasörüne kaydedilir:
+Generated files are saved in the `outputs/` folder:
 
 - `class_distribution.png`
 - `correlation_heatmap.png`
@@ -111,17 +159,38 @@ Not: `04_compare_models.py` çalışmadan önce `03_train_models.py` çalıştı
 - `confusion_matrices.png`
 - `roc_curves.png`
 
-## Model Listesi
+## If the Dataset Does Not Download Automatically
 
-Projede şu 8 model kullanılır:
+On the first run, the dataset is downloaded automatically from UCI and saved as:
 
-- Logistic Regression
-- Linear SVC
-- SVM RBF
-- Decision Tree
-- Random Forest
-- Gradient Boosting
-- XGBoost
-- K-Nearest Neighbors
+```text
+data/winequality-red.csv
+```
 
-SMOTE yalnızca eğitim verisine uygulanır. Ölçekleme gereken modellerde `StandardScaler` pipeline içinde kullanılır; Decision Tree, Random Forest, Gradient Boosting ve XGBoost modelleri ölçekleme olmadan eğitilir.
+If the automatic download fails, download the CSV manually from:
+
+```text
+https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv
+```
+
+Then place it inside the `data/` folder with this exact filename:
+
+```text
+winequality-red.csv
+```
+
+## Educational Purpose
+
+This repository is intended as a learning resource for MIS304 students. It demonstrates:
+
+- Data loading and inspection
+- Binary target creation
+- Exploratory data analysis
+- Train-test split
+- SMOTE for class imbalance
+- Feature scaling with pipelines
+- Training multiple classification models
+- Comparing models with common classification metrics
+- Saving plots, model outputs, and result tables
+
+Students are encouraged to run the scripts, inspect the outputs, and modify model parameters to observe how results change.
