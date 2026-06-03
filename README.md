@@ -1,8 +1,5 @@
 # Wine Quality Machine Learning Project
 
-Bu proje, `Wine_Quality_ML_Final.docx` dosyasındaki Wine Quality sınıflandırma çalışmasını ayrı ayrı çalıştırılabilir Python dosyalarına böler.
-
-Amaç, UCI Red Wine Quality veri setindeki `quality` değerini ikili sınıfa dönüştürmektir:
 
 - `0`: düşük kalite, `quality <= 5`
 - `1`: yüksek kalite, `quality >= 6`
